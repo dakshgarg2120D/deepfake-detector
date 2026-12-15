@@ -35,6 +35,25 @@ def score(rgb):
         return None
     with torch.no_grad():
         return net(tf(Image.fromarray(rgb)).unsqueeze(0)).softmax(1)[0, 0].item()  # class 0 = fake
+        
+def score_all(rgb):
+    rgb = np.ascontiguousarray(rgb)
+    found = detector.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)).detections
+    crops = []
+    for d in found:
+        b = d.bounding_box
+        m = int(0.2 * b.width)
+        crops.append(rgb[max(b.origin_y - m, 0): b.origin_y + b.height + m,
+                         max(b.origin_x - m, 0): b.origin_x + b.width + m])
+    if not crops:
+        if max(rgb.shape[:2]) > 300:
+            return []
+        crops = [rgb]  # small image: treat as a face crop
+    out = []
+    with torch.no_grad():
+        for c in crops:
+            out.append(net(tf(Image.fromarray(c)).unsqueeze(0)).softmax(1)[0, 0].item())
+    return out
 
 def show(scores):
     if not scores:
@@ -54,8 +73,11 @@ with tab_img:
     if up:
         img = Image.open(up).convert("RGB")
         st.image(img, width=300)
-        s = score(np.array(img))
-        show([] if s is None else [s])
+        scores = score_all(np.array(img))
+        if not scores:
+            st.warning("No face found.")
+        for i, s in enumerate(scores, 1):
+            (st.error if s > 0.5 else st.success)(f"Face {i}: fake score {s:.1%}")
 
 with tab_vid:
     up = st.file_uploader("Upload a short video", type=["mp4", "mov", "avi"], key="vid")
