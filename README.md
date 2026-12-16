@@ -8,6 +8,10 @@ A web app that takes an image or a short video, finds the faces in it, and estim
 > **Important:** this is a student project. It was trained on StyleGAN and Stable Diffusion faces only. It can miss other AI generators, it can wrongly flag real photos (especially low-resolution ones), and it has **not** been tested on face-swap or lip-sync videos. Treat its output as a hint, never as proof. The app wording reflects this: it says "Likely FAKE" or "No strong signs of manipulation", not "Real".
 
 [ADD A SCREENSHOT OF THE APP HERE]
+app_screenshot.png
+<img width="742" height="798" alt="image" src="https://github.com/user-attachments/assets/65069b5a-93ac-4ad4-b9b3-6f94ea5c4817" />
+
+
 
 ---
 
@@ -188,7 +192,7 @@ The outside test images are not included, because I don't have the right to redi
 
 - [140k Real and Fake Faces](https://www.kaggle.com/datasets/xhlulu/140k-real-and-fake-faces) (xhlulu)
 - GRAVEX-200K / [200k Real vs AI Visuals](https://www.kaggle.com/datasets/muhammadbilal6305/200k-real-vs-ai-visuals-by-mbilal) (muhammadbilal6305)
-- Outside test: [ADD THE SOURCE OF YOUR 40 AI FACES IF YOU KNOW IT] and stock photos from Unsplash and Pexels (not redistributed)
+- Outside test: Generated a zip file of 40 images from chatGPT and stock photos from Unsplash and Pexels (not redistributed)
 - EfficientNet-B0 via torchvision, MediaPipe BlazeFace, Streamlit
 - Trained on Kaggle (free GPU)
 
@@ -196,5 +200,5 @@ Please check each dataset's license before reusing anything from this project.
 
 ## Author
 
-[YOUR NAME], [YEAR AND BRANCH], IIT Roorkee
+[Daksh Garg], [2nd Year , Chemical Engineering], IIT Roorkee
 Built during the Tinkering Lab Winter Code Projects 2026.
