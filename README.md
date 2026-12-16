@@ -7,8 +7,6 @@ A web app that takes an image or a short video, finds the faces in it, and estim
 
 > **Important:** this is a student project. It was trained on StyleGAN and Stable Diffusion faces only. It can miss other AI generators, it can wrongly flag real photos (especially low-resolution ones), and it has **not** been tested on face-swap or lip-sync videos. Treat its output as a hint, never as proof. The app wording reflects this: it says "Likely FAKE" or "No strong signs of manipulation", not "Real".
 
-[ADD A SCREENSHOT OF THE APP HERE]
-app_screenshot.png
 <img width="742" height="798" alt="image" src="https://github.com/user-attachments/assets/65069b5a-93ac-4ad4-b9b3-6f94ea5c4817" />
 
 
