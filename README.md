@@ -2,7 +2,7 @@
 
 A web app that takes an image or a short video, finds the faces in it, and estimates whether each face looks **AI-generated**. Built for the Tinkering Lab IIT Roorkee Winter Code Projects 2026.
 
-**Live app:** [Open the Deepfake Detector](https://your-app-name.streamlit.app)
+**Live app:** [Open the Deepfake Detector](https://deepfake-detector-rwrce7wuqjiukhclk74iv8.streamlit.app/)>
 **Demo video (2 min):** [ADD LINK HERE]
 
 > **Important:** this is a student project. It was trained on StyleGAN and Stable Diffusion faces only. It can miss other AI generators, it can wrongly flag real photos (especially low-resolution ones), and it has **not** been tested on face-swap or lip-sync videos. Treat its output as a hint, never as proof. The app wording reflects this: it says "Likely FAKE" or "No strong signs of manipulation", not "Real".
